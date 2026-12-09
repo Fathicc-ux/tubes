@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisis Faktorial</title>
+  <link rel="stylesheet" href="ini.css">
+</head>
+<body>
+  <header>
+    <h1>Analisis Algoritma Faktorial</h1>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Ukuran Input</h2>
+      <div class="input-row">
+        <div class="input-wrap">
+          <label for="nInput">Masukkan ukuran input (N)</label>
+          <input id="nInput" type="number" min="0" max="1000" value="5">
+        </div>
+        <button id="runButton">Jalankan</button>
+      </div>
+      <p class="muted">Masukkan jumlah pemain yang akan dihitung urutan penendangnya.</p>
+    </section>
+
+    <section class="card">
+      <h2>Hasil Faktorial</h2>
+      <div class="result">
+        <div><b id="nLabel">5! =</b></div>
+        <div class="process" id="process">5 × 4 × 3 × 2 × 1</div>
+        <p>Hasil: <b id="factorialResult">120</b></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Perbandingan Waktu Eksekusi</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Algoritma</th><th>Hasil</th><th>Rata-rata waktu (ms)</th></tr>
+          </thead>
+          <tbody id="comparison">
+            <tr><td>Iteratif</td><td>120</td><td>-</td></tr>
+            <tr><td>Rekursif</td><td>120</td><td>-</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" id="measurementNote">Waktu dihitung dari rata-rata beberapa kali pengujian.</p>
+    </section>
+
+    <section class="card">
+      <h2>Tabel Pengujian Beberapa Ukuran Input</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>N</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th></tr>
+          </thead>
+          <tbody id="benchmarkRows">
+            <tr><td colspan="3">Tekan Jalankan untuk memulai pengujian.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Grafik Perbandingan Waktu</h2>
+      <canvas id="chart" width="900" height="260"></canvas>
+    </section>
+  </main>
+
+  <script src="ge.js"></script>
+</body>
+</html>
