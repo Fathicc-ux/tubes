@@ -8,10 +8,22 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     body {
-      background-color: #eef1f4;
-      color: #252b33;
+      background-color: #fff;
+      color: #000;
       font-family: Arial, Helvetica, sans-serif;
       line-height: 1.5;
+    }
+    body *:not(canvas) {
+      color: #000 !important;
+    }
+    .text-primary,
+    .text-secondary,
+    .text-success,
+    .text-danger,
+    .text-warning,
+    .text-info,
+    .text-muted {
+      color: #000 !important;
     }
     .container {
       max-width: 1080px !important;
@@ -20,18 +32,40 @@
       border-color: #d7dce1;
       border-radius: 6px;
       box-shadow: none;
+      background-color: #fff !important;
     }
-    .card-header {
-      background-color: #f5f6f7 !important;
+    .card-header,
+    .card-body,
+    .bg-light,
+    .bg-white,
+    .text-bg-light,
+    .code-box,
+    .table > :not(caption) > * > * {
+      background-color: #fff !important;
     }
-    .btn-primary {
-      background-color: #29445d;
-      border-color: #29445d;
+    body .btn,
+    body button {
+      background-color: #000 !important;
+      border-color: #000 !important;
+      color: #fff !important;
     }
-    .btn-primary:hover,
-    .btn-primary:focus {
-      background-color: #20374b;
-      border-color: #20374b;
+    body .btn:hover,
+    body .btn:focus,
+    body button:hover,
+    body button:focus {
+      background-color: #000 !important;
+      border-color: #000 !important;
+      color: #fff !important;
+    }
+    #previousPlayersPageBtn:disabled {
+      background-color: #000 !important;
+      border-color: #000 !important;
+      color: #fff !important;
+      opacity: 1;
+    }
+    ::placeholder {
+      color: #000 !important;
+      opacity: 1;
     }
     .form-control:focus,
     .form-select:focus {
@@ -39,13 +73,15 @@
       box-shadow: 0 0 0 0.15rem rgba(41, 68, 93, 0.15);
     }
     .table {
-      --bs-table-striped-bg: #f6f7f8;
+      --bs-table-bg: #fff;
+      --bs-table-striped-bg: #fff;
+      --bs-table-color: #000;
     }
     h1 {
-      color: #20374b;
+      color: #000;
     }
     .code-box {
-      background-color: #f1f3f5;
+      background-color: #fff;
       border: 1px solid #dee2e6;
       border-radius: 6px;
       padding: 12px 14px;
@@ -83,7 +119,6 @@
     <div class="card mb-4">
       <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
         <span class="fw-semibold">1. Data Pemain dan Pengaturan Simulasi</span>
-        <span id="datasetStatus" class="small text-secondary">Memeriksa dataset fifa_players.js...</span>
       </div>
       <div class="card-body">
         <div class="row g-2 mb-3">
@@ -148,6 +183,13 @@
           <button type="button" id="clearSelectionBtn" class="btn btn-outline-secondary btn-sm d-none">
             Hapus Pilihan Manual
           </button>
+        </div>
+        <div id="playersPagination" class="d-flex flex-wrap align-items-center justify-content-end gap-2 mt-2">
+          <button type="button" id="previousPlayersPageBtn" class="btn btn-outline-secondary btn-sm">Sebelumnya</button>
+          <label for="playersPageInput" class="small mb-0">Halaman</label>
+          <input type="number" id="playersPageInput" class="form-control form-control-sm" min="1" value="1" style="width: 76px;">
+          <span class="small text-secondary">dari <span id="playersPageCount">1</span></span>
+          <button type="button" id="nextPlayersPageBtn" class="btn btn-outline-secondary btn-sm">Berikutnya</button>
         </div>
         <div id="selectionModeNote" class="small text-secondary mt-1">
           Centang pemain pada tabel untuk menentukan peserta secara manual.
@@ -270,8 +312,12 @@
     const players = typeof FIFA_PLAYERS !== "undefined" && Array.isArray(FIFA_PLAYERS) ? FIFA_PLAYERS : [];
     let filtered = [...players];
     const selectedPlayerIndexes = new Set();
+    const playerIndexByReference = new Map(players.map((player, index) => [player, index]));
+    const playersPerPage = 200;
+    let currentPlayersPage = 1;
     let results = [];
     let chart = null;
+    Chart.defaults.color = "#000";
 
     const $ = (id) => document.getElementById(id);
 
@@ -362,17 +408,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderDatasetStatus(count) {
-      const status = $("datasetStatus");
-      if (count === 0) {
-        status.textContent = "Dataset fifa_players.js tidak ditemukan atau kosong.";
-        status.className = "small text-danger";
-        return;
-      }
-      status.textContent = `Berhasil memuat ${count.toLocaleString("id-ID")} pemain dari fifa_players.js.`;
-      status.className = "small text-success fw-semibold";
-    }
-
     function renderFilters(list) {
       const clubs = [...new Set(list.map((p) => p[1]).filter(Boolean))].sort();
       const countries = [...new Set(list.map((p) => p[2]).filter(Boolean))].sort();
@@ -393,22 +428,31 @@
       clearSelectionBtn.classList.toggle("d-none", !hasManualSelection);
 
       if (list.length === 0) {
+        currentPlayersPage = 1;
         tbody.innerHTML = `<tr><td colspan="8" class="text-center text-secondary py-3">Tidak ada data pemain tersedia.</td></tr>`;
         note.textContent = "";
+        $("playersPagination").classList.add("d-none");
         selectionNote.textContent = hasManualSelection
           ? `${selectedPlayerIndexes.size} pemain pilihan manual tetap digunakan meskipun tidak terlihat pada filter ini.`
           : "Centang pemain pada tabel untuk menentukan peserta secara manual.";
         return;
       }
 
-      const limit = 200;
-      tbody.innerHTML = list.slice(0, limit).map((p, i) => `
-        <tr class="${selectedPlayerIndexes.has(players.indexOf(p)) ? "table-success" : !hasManualSelection && i < n ? "table-primary" : ""}">
+      const pageCount = Math.ceil(list.length / playersPerPage);
+      currentPlayersPage = Math.min(currentPlayersPage, pageCount);
+      const startIndex = (currentPlayersPage - 1) * playersPerPage;
+      const pagePlayers = list.slice(startIndex, startIndex + playersPerPage);
+
+      tbody.innerHTML = pagePlayers.map((p, i) => {
+        const playerIndex = playerIndexByReference.get(p);
+        const filteredIndex = startIndex + i;
+        return `
+        <tr class="${selectedPlayerIndexes.has(playerIndex) ? "table-success" : !hasManualSelection && filteredIndex < n ? "table-primary" : ""}">
           <td class="text-center">
-            <input type="checkbox" class="form-check-input player-select" data-player-index="${players.indexOf(p)}"
-              aria-label="Pilih ${escapeHtml(p[0])}" ${selectedPlayerIndexes.has(players.indexOf(p)) ? "checked" : ""}>
+            <input type="checkbox" class="form-check-input player-select" data-player-index="${playerIndex}"
+              aria-label="Pilih ${escapeHtml(p[0])}" ${selectedPlayerIndexes.has(playerIndex) ? "checked" : ""}>
           </td>
-          <td>${i + 1}</td>
+          <td>${filteredIndex + 1}</td>
           <td>${escapeHtml(p[0])}</td>
           <td>${escapeHtml(p[1])}</td>
           <td>${escapeHtml(p[2])}</td>
@@ -416,17 +460,28 @@
           <td>${escapeHtml(p[4])}</td>
           <td>${escapeHtml(p[5])}</td>
         </tr>
-      `).join("");
+      `;
+      }).join("");
 
-      if (list.length > limit) {
-        note.textContent = `Menampilkan ${limit} pemain pertama dari total ${list.length.toLocaleString("id-ID")} pemain pada filter aktif.`;
-      } else {
-        note.textContent = `Total ${list.length.toLocaleString("id-ID")} pemain pada filter aktif.`;
-      }
+      const endIndex = Math.min(startIndex + playersPerPage, list.length);
+      note.textContent = `Menampilkan ${startIndex + 1}-${endIndex} dari ${list.length.toLocaleString("id-ID")} pemain pada filter aktif.`;
+      $("playersPagination").classList.toggle("d-none", pageCount <= 1);
+      $("playersPageInput").max = pageCount;
+      $("playersPageInput").value = currentPlayersPage;
+      $("playersPageCount").textContent = pageCount.toLocaleString("id-ID");
+      $("previousPlayersPageBtn").disabled = currentPlayersPage === 1;
+      $("nextPlayersPageBtn").disabled = currentPlayersPage === pageCount;
 
       selectionNote.textContent = hasManualSelection
         ? `Mode manual: ${selectedPlayerIndexes.size} pemain dipilih. Centang atau hapus centang pemain untuk mengubah pilihan.`
         : `Mode otomatis: menggunakan ${Math.min(n, list.length)} pemain teratas pada filter aktif.`;
+    }
+
+    function renderCurrentPlayersPage() {
+      const n = selectedPlayerIndexes.size > 0
+        ? selectedPlayerIndexes.size
+        : clampN($("nInput").value, filtered.length);
+      renderPlayersTable(filtered, n);
     }
 
     function renderSelectedPlayers(selected) {
@@ -601,19 +656,48 @@
     }
 
     $("clubFilter").addEventListener("change", () => {
+      currentPlayersPage = 1;
       applyFilters();
       run($("nInput").value);
     });
     $("countryFilter").addEventListener("change", () => {
+      currentPlayersPage = 1;
       applyFilters();
       run($("nInput").value);
     });
 
     $("resetFilterBtn").addEventListener("click", () => {
+      currentPlayersPage = 1;
       $("clubFilter").value = "ALL";
       $("countryFilter").value = "ALL";
       applyFilters();
       run($("nInput").value);
+    });
+
+    $("previousPlayersPageBtn").addEventListener("click", () => {
+      if (currentPlayersPage > 1) {
+        currentPlayersPage -= 1;
+        renderCurrentPlayersPage();
+      }
+    });
+
+    $("nextPlayersPageBtn").addEventListener("click", () => {
+      const pageCount = Math.ceil(filtered.length / playersPerPage);
+      if (currentPlayersPage < pageCount) {
+        currentPlayersPage += 1;
+        renderCurrentPlayersPage();
+      }
+    });
+
+    $("playersPageInput").addEventListener("change", (event) => {
+      const requestedPage = Number(event.target.value);
+      const pageCount = Math.ceil(filtered.length / playersPerPage);
+      if (!Number.isInteger(requestedPage) || requestedPage < 1 || requestedPage > pageCount) {
+        event.target.value = currentPlayersPage;
+        return;
+      }
+      currentPlayersPage = requestedPage;
+      renderCurrentPlayersPage();
     });
 
     $("nPreset").addEventListener("change", () => {
@@ -659,7 +743,6 @@
       renderChart(results);
     });
 
-    renderDatasetStatus(players.length);
     renderFilters(players);
     applyFilters();
     renderBenchTable(results);
