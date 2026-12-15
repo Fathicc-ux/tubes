@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,49 +9,94 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     body {
-      background-color: #ffffff;
-      color: #000000;
+      background-color: #f8f9fa;
+      color: #212529;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
-    body, .card, .card-header, .table, .form-label, .form-control, .form-select,
-    .text-secondary, .text-primary, .text-danger, .text-success, .alert, .badge {
+
+    body,
+    .card,
+    .card-header,
+    .table,
+    .form-label,
+    .form-control,
+    .form-select,
+    .text-secondary,
+    .text-primary,
+    .text-danger,
+    .text-success,
+    .alert,
+    .badge {
       color: #000000 !important;
     }
-    .card, .card-header, .bg-light, .table, .table-light, .table-light > th,
-    .table-striped > tbody > tr:nth-of-type(odd) > *, .alert, .form-control, .form-select {
+
+    .card,
+    .card-header,
+    .bg-light,
+    .table,
+    .table-light,
+    .table-light>th,
+    .table-striped>tbody>tr:nth-of-type(odd)>*,
+    .alert,
+    .form-control,
+    .form-select {
       background-color: #ffffff !important;
     }
-    .table-primary > * {
+
+    .table-primary>* {
       background-color: #f2f2f2 !important;
       color: #000000 !important;
     }
-    .btn, .btn-primary, .btn-outline-primary, .btn-outline-danger, .btn-outline-secondary, .btn-dark {
+
+    .btn,
+    .btn-primary,
+    .btn-outline-primary,
+    .btn-outline-danger,
+    .btn-outline-secondary,
+    .btn-dark {
       background-color: #000000 !important;
       border-color: #000000 !important;
       color: #ffffff !important;
     }
+
     .btn:hover {
       background-color: #222222 !important;
       border-color: #000000 !important;
       color: #ffffff !important;
     }
+
     .btn-mode-inactive {
       background-color: #333333 !important;
       opacity: 0.85;
     }
+
     .card {
-      border: 1px solid #dee2e6;
+      border-color: #d7dce1;
+      border-radius: 6px;
       box-shadow: none;
     }
+
+    .code-box {
+      background-color: #f1f3f5;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      margin: 0;
+      overflow-x: auto;
+    }
+
     .table-scroll {
       max-height: 270px;
       overflow-y: auto;
     }
+
     .perm-list {
       max-height: 260px;
       overflow-y: auto;
       font-size: 0.85rem;
     }
+
     .result-big {
       word-break: break-all;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -60,18 +106,20 @@
     }
   </style>
 </head>
+
 <body>
   <div class="container py-4" style="max-width: 1020px;">
     <div class="mb-4 pb-3 border-bottom">
       <h1 class="h3 fw-bold mb-1">Analisis Algoritma Faktorial pada Urutan Penendang Adu Penalti</h1>
       <p class="text-secondary mb-0 small">
-        Studi Kasus: Menghitung kemungkinan urutan penendang penalti (<code>n!</code>) dari dataset <strong>FIFA Players</strong> serta membandingkan waktu eksekusi algoritma <strong>Iteratif</strong> dan <strong>Rekursif</strong>.
+        Program ini menghitung banyak kemungkinan urutan penendang (n!) dan membandingkan waktu algoritma iteratif
+        dengan rekursif menggunakan data pemain FIFA.
       </p>
     </div>
 
     <div class="card mb-4">
       <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <span class="fw-semibold">1. Dataset FIFA, Filter Tim &amp; Input Jumlah Pemain (n)</span>
+        <span class="fw-semibold">1. Data Pemain dan Pengaturan Simulasi</span>
         <span id="datasetStatus" class="small text-secondary">Memeriksa dataset fifa_players.js...</span>
       </div>
       <div class="card-body">
@@ -89,7 +137,8 @@
             </select>
           </div>
           <div class="col-md-4 d-flex align-items-end">
-            <button type="button" id="resetFilterBtn" class="btn btn-outline-secondary btn-sm w-100">Reset Filter (Semua Pemain)</button>
+            <button type="button" id="resetFilterBtn" class="btn btn-outline-secondary btn-sm w-100">Reset Filter (Semua
+              Pemain)</button>
           </div>
         </div>
 
@@ -100,11 +149,7 @@
             </label>
             <input type="number" id="nInput" class="form-control" min="0" max="0" value="4">
           </div>
-          <div class="col-md-3">
-            <label for="kInput" class="form-label small fw-semibold mb-1">K (Loop Rata-rata)</label>
-            <input type="number" id="kInput" class="form-control" min="1" max="100" value="5">
-          </div>
-          <div class="col-md-5">
+          <div class="col-md-4">
             <label for="nPreset" class="form-label small fw-semibold mb-1">Pilih Cepat (Dropdown)</label>
             <select id="nPreset" class="form-select">
               <option value="3">3 pemain (Simulasi)</option>
@@ -132,6 +177,7 @@
           <table class="table table-sm table-striped mb-0 small">
             <thead class="table-light sticky-top">
               <tr>
+                <th style="width: 42px;" class="text-center">Pilih</th>
                 <th style="width: 50px;">No</th>
                 <th>Nama Pemain</th>
                 <th>Klub</th>
@@ -144,7 +190,15 @@
             <tbody id="playersTableBody"></tbody>
           </table>
         </div>
-        <div id="tablePreviewNote" class="small text-secondary mt-1"></div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
+          <div id="tablePreviewNote" class="small text-secondary"></div>
+          <button type="button" id="clearSelectionBtn" class="btn btn-outline-secondary btn-sm d-none">
+            Hapus Pilihan Manual
+          </button>
+        </div>
+        <div id="selectionModeNote" class="small text-secondary mt-1">
+          Centang pemain pada tabel untuk menentukan peserta secara manual.
+        </div>
       </div>
     </div>
 
@@ -177,14 +231,16 @@
         <div class="card h-100">
           <div class="card-header bg-white fw-semibold">3. Pemain Terpilih &amp; Simulasi Kombinasi (n &le; 5)</div>
           <div class="card-body">
-            <div class="small fw-semibold mb-1">n Pemain Teratas yang Dipilih:</div>
-            <div id="selectedPlayersList" class="border rounded p-2 bg-light mb-3 small" style="max-height: 110px; overflow-y: auto;">
+            <div class="small fw-semibold mb-1">Pemain yang Digunakan:</div>
+            <div id="selectedPlayersList" class="border rounded p-2 bg-light mb-3 small"
+              style="max-height: 110px; overflow-y: auto;">
               <span class="text-secondary">Tekan tombol Hitung &amp; Uji untuk memilih pemain.</span>
             </div>
 
             <div id="permInfo" class="small text-secondary mb-1">Simulasi urutan penendang:</div>
             <div id="permContainer" class="perm-list border rounded p-2 bg-light">
-              <div class="text-secondary">Tekan tombol <strong>Hitung &amp; Uji (1..n)</strong> untuk melihat hasil.</div>
+              <div class="text-secondary">Tekan tombol <strong>Hitung &amp; Uji (1..n)</strong> untuk melihat hasil.
+              </div>
             </div>
           </div>
         </div>
@@ -207,7 +263,8 @@
       <div class="card-header bg-white fw-semibold">5. Hasil Perhitungan &amp; Running Time</div>
       <div class="card-body">
         <div class="mb-3">
-          <div class="small text-secondary mb-1">Hasil <strong id="factLabel">n!</strong> (<span id="digitInfo">-</span>):</div>
+          <div class="small text-secondary mb-1">Hasil <strong id="factLabel">n!</strong> (<span
+              id="digitInfo">-</span>):</div>
           <div id="factResult" class="p-2 bg-light border rounded result-big">-</div>
         </div>
 
@@ -236,12 +293,7 @@
     const STORAGE_KEY = "factorialExperimentResults";
     const players = typeof FIFA_PLAYERS !== "undefined" && Array.isArray(FIFA_PLAYERS) ? FIFA_PLAYERS : [];
     let filtered = [...players];
-    let experimentResults = {};
-    try {
-      experimentResults = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-    } catch (_) {
-      experimentResults = {};
-    }
+    let results = [];
     let chart = null;
     let activeMode = "both"; // "both" | "iter" | "rec"
 
@@ -369,16 +421,27 @@
     function renderPlayersTable(list, n) {
       const tbody = $("playersTableBody");
       const note = $("tablePreviewNote");
+      const selectionNote = $("selectionModeNote");
+      const clearSelectionBtn = $("clearSelectionBtn");
+      const hasManualSelection = selectedPlayerIndexes.size > 0;
+      clearSelectionBtn.classList.toggle("d-none", !hasManualSelection);
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center text-secondary py-3">Tidak ada data pemain tersedia.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center text-secondary py-3">Tidak ada data pemain tersedia.</td></tr>`;
         note.textContent = "";
+        selectionNote.textContent = hasManualSelection
+          ? `${selectedPlayerIndexes.size} pemain pilihan manual tetap digunakan meskipun tidak terlihat pada filter ini.`
+          : "Centang pemain pada tabel untuk menentukan peserta secara manual.";
         return;
       }
 
       const limit = 200;
       tbody.innerHTML = list.slice(0, limit).map((p, i) => `
-        <tr class="${i < n ? "table-primary" : ""}">
+        <tr class="${selectedPlayerIndexes.has(players.indexOf(p)) ? "table-success" : !hasManualSelection && i < n ? "table-primary" : ""}">
+          <td class="text-center">
+            <input type="checkbox" class="form-check-input player-select" data-player-index="${players.indexOf(p)}"
+              aria-label="Pilih ${escapeHtml(p[0])}" ${selectedPlayerIndexes.has(players.indexOf(p)) ? "checked" : ""}>
+          </td>
           <td>${i + 1}</td>
           <td>${escapeHtml(p[0])}</td>
           <td>${escapeHtml(p[1])}</td>
@@ -391,9 +454,13 @@
 
       if (list.length > limit) {
         note.textContent = `Menampilkan ${limit} pemain pertama dari total ${list.length.toLocaleString("id-ID")} pemain pada filter aktif.`;
-        return;
+      } else {
+        note.textContent = `Total ${list.length.toLocaleString("id-ID")} pemain pada filter aktif.`;
       }
-      note.textContent = `Total ${list.length.toLocaleString("id-ID")} pemain pada filter aktif.`;
+
+      selectionNote.textContent = hasManualSelection
+        ? `Mode manual: ${selectedPlayerIndexes.size} pemain dipilih. Centang atau hapus centang pemain untuk mengubah pilihan.`
+        : `Mode otomatis: menggunakan ${Math.min(n, list.length)} pemain teratas pada filter aktif.`;
     }
 
     function renderSelectedPlayers(selected) {
@@ -624,7 +691,9 @@
     function applyFilters() {
       filtered = filterPlayers(players, $("clubFilter").value, $("countryFilter").value);
       const maxN = filtered.length;
-      const n = clampN($("nInput").value, maxN);
+      const n = selectedPlayerIndexes.size > 0
+        ? selectedPlayerIndexes.size
+        : clampN($("nInput").value, maxN);
 
       $("nInput").max = maxN;
       $("nInput").value = n;
@@ -632,18 +701,8 @@
       renderPlayersTable(filtered, n);
     }
 
-    function updateModeButtons(mode) {
-      $("runBothBtn").className = mode === "both" ? "btn btn-dark w-100 fw-bold" : "btn btn-dark w-100 btn-mode-inactive";
-      $("runIterBtn").className = mode === "iter" ? "btn btn-dark w-100 fw-bold" : "btn btn-dark w-100 btn-mode-inactive";
-      $("runRecBtn").className = mode === "rec" ? "btn btn-dark w-100 fw-bold" : "btn btn-dark w-100 btn-mode-inactive";
-    }
-
-    function run(rawN, mode = activeMode) {
-      activeMode = mode;
-      updateModeButtons(mode);
-
+    function run(rawN) {
       const n = clampN(rawN, filtered.length);
-      const K = Math.max(1, parseInt($("kInput").value, 10) || 1);
       $("nInput").value = n;
       $("kInput").value = K;
 
@@ -683,7 +742,7 @@
 
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(experimentResults));
-      } catch (_) {}
+      } catch (_) { }
 
       const last = {
         factValue,
@@ -694,39 +753,38 @@
       };
 
       const selected = filtered.slice(0, n);
-      renderSummary(n, last, mode);
+      renderSummary(n, results[results.length - 1]);
       renderPlayersTable(filtered, n);
       renderSelectedPlayers(selected);
       renderPermutations(selected, n);
-      updateTableTitle();
-      renderBenchTable(mode);
-      renderChart(mode);
+      renderBenchTable(results);
+      renderChart(results);
     }
 
     $("clubFilter").addEventListener("change", applyFilters);
     $("countryFilter").addEventListener("change", applyFilters);
-    $("kInput").addEventListener("input", updateTableTitle);
 
     $("resetFilterBtn").addEventListener("click", () => {
       $("clubFilter").value = "ALL";
       $("countryFilter").value = "ALL";
       applyFilters();
+      run($("nInput").value);
     });
 
     $("nPreset").addEventListener("change", () => {
+      selectedPlayerIndexes.clear();
+      applyFilters();
       const val = $("nPreset").value;
       run(val === "MAX" ? filtered.length : val, activeMode);
     });
 
-    $("runBothBtn").addEventListener("click", () => run($("nInput").value, "both"));
-    $("runIterBtn").addEventListener("click", () => run($("nInput").value, "iter"));
-    $("runRecBtn").addEventListener("click", () => run($("nInput").value, "rec"));
+    $("runBtn").addEventListener("click", () => run($("nInput").value));
 
     $("clearTableBtn").addEventListener("click", () => {
       experimentResults = {};
       try {
         localStorage.removeItem(STORAGE_KEY);
-      } catch (_) {}
+      } catch (_) { }
       renderBenchTable(activeMode);
       renderChart(activeMode);
     });
@@ -740,4 +798,5 @@
     renderChart(activeMode);
   </script>
 </body>
+
 </html>
