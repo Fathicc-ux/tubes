@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,6 +29,7 @@
     .container {
       max-width: 1080px !important;
     }
+
     .card {
       border-color: #d7dce1;
       border-radius: 6px;
@@ -89,15 +91,18 @@
       margin: 0;
       overflow-x: auto;
     }
+
     .table-scroll {
       max-height: 270px;
       overflow-y: auto;
     }
+
     .perm-list {
       max-height: 260px;
       overflow-y: auto;
       font-size: 0.85rem;
     }
+
     .result-big {
       word-break: break-all;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -107,12 +112,14 @@
     }
   </style>
 </head>
+
 <body>
   <div class="container py-4" style="max-width: 1020px;">
     <div class="mb-4 pb-3 border-bottom">
       <h1 class="h3 fw-bold mb-1">Analisis Algoritma Faktorial pada Urutan Penendang Adu Penalti</h1>
       <p class="text-secondary mb-0 small">
-        Program ini menghitung banyak kemungkinan urutan penendang (n!) dan membandingkan waktu algoritma iteratif dengan rekursif menggunakan data pemain FIFA.
+        Program ini menghitung banyak kemungkinan urutan penendang (n!) dan membandingkan waktu algoritma iteratif
+        dengan rekursif menggunakan data pemain FIFA.
       </p>
     </div>
 
@@ -135,19 +142,24 @@
             </select>
           </div>
           <div class="col-md-4 d-flex align-items-end">
-            <button type="button" id="resetFilterBtn" class="btn btn-outline-secondary btn-sm w-100">Reset Filter (Semua Pemain)</button>
+            <button type="button" id="resetFilterBtn" class="btn btn-outline-secondary btn-sm w-100">Reset Filter (Semua
+              Pemain)</button>
           </div>
         </div>
 
-        <div class="row g-3 align-items-end mb-3">
+        <div class="row g-3 align-items-end mb-2">
           <div class="col-md-4">
             <label for="nInput" class="form-label small fw-semibold mb-1">
               Jumlah Pemain (n) <span id="maxNHint" class="text-secondary fw-normal">(Maks: 0)</span>
             </label>
             <input type="number" id="nInput" class="form-control" min="0" max="0" value="4">
           </div>
-          <div class="col-md-4">
-            <label for="nPreset" class="form-label small fw-semibold mb-1">Contoh Jumlah Pemain</label>
+          <div class="col-md-3">
+            <label for="kInput" class="form-label small fw-semibold mb-1">K (Loop Rata-rata)</label>
+            <input type="number" id="kInput" class="form-control" min="1" max="100" value="5">
+          </div>
+          <div class="col-md-5">
+            <label for="nPreset" class="form-label small fw-semibold mb-1">Pilih Cepat (Dropdown)</label>
             <select id="nPreset" class="form-select">
               <option value="3">3 pemain (Simulasi)</option>
               <option value="4" selected>4 pemain (Simulasi)</option>
@@ -156,8 +168,17 @@
               <option value="MAX">Maksimal Sesuai Filter Aktif</option>
             </select>
           </div>
+        </div>
+
+        <div class="row g-2 mb-3">
           <div class="col-md-4">
-            <button type="button" id="runBtn" class="btn btn-primary w-100">Hitung &amp; Uji (1..n)</button>
+            <button type="button" id="runBothBtn" class="btn btn-primary w-100">Iteratif &amp; Rekursif (1..n)</button>
+          </div>
+          <div class="col-md-4">
+            <button type="button" id="runIterBtn" class="btn btn-outline-primary w-100">Iteratif Saja (1..n)</button>
+          </div>
+          <div class="col-md-4">
+            <button type="button" id="runRecBtn" class="btn btn-outline-danger w-100">Rekursif Saja (1..n)</button>
           </div>
         </div>
 
@@ -203,7 +224,8 @@
           <div class="card-header bg-white fw-semibold">2. Hasil Perhitungan &amp; Running Time</div>
           <div class="card-body">
             <div class="mb-3">
-              <div class="small text-secondary mb-1">Hasil <strong id="factLabel">n!</strong> (<span id="digitInfo">-</span>):</div>
+              <div class="small text-secondary mb-1">Hasil <strong id="factLabel">n!</strong> (<span
+                  id="digitInfo">-</span>):</div>
               <div id="factResult" class="p-2 bg-light border rounded result-big">-</div>
             </div>
 
@@ -232,13 +254,15 @@
           <div class="card-header bg-white fw-semibold">3. Pemain Terpilih &amp; Simulasi Kombinasi (n &le; 5)</div>
           <div class="card-body">
             <div class="small fw-semibold mb-1">Pemain yang Digunakan:</div>
-            <div id="selectedPlayersList" class="border rounded p-2 bg-light mb-3 small" style="max-height: 110px; overflow-y: auto;">
+            <div id="selectedPlayersList" class="border rounded p-2 bg-light mb-3 small"
+              style="max-height: 110px; overflow-y: auto;">
               <span class="text-secondary">Tekan tombol Hitung &amp; Uji untuk memilih pemain.</span>
             </div>
 
             <div id="permInfo" class="small text-secondary mb-1">Simulasi urutan penendang:</div>
             <div id="permContainer" class="perm-list border rounded p-2 bg-light">
-              <div class="text-secondary">Tekan tombol <strong>Hitung &amp; Uji (1..n)</strong> untuk melihat hasil.</div>
+              <div class="text-secondary">Tekan tombol <strong>Hitung &amp; Uji (1..n)</strong> untuk melihat hasil.
+              </div>
             </div>
           </div>
         </div>
@@ -247,7 +271,7 @@
 
     <div class="card mb-4">
       <div class="card-header bg-white d-flex justify-content-between align-items-center">
-        <span class="fw-semibold">4. Grafik Perbandingan Running Time (Iteratif vs Rekursif)</span>
+        <span id="chartTitle" class="fw-semibold">4. Grafik Perbandingan Running Time (Iteratif vs Rekursif)</span>
         <span class="small text-secondary">Satuan: milidetik (ms)</span>
       </div>
       <div class="card-body">
@@ -259,13 +283,13 @@
 
     <div class="card mb-4">
       <div class="card-header bg-white d-flex justify-content-between align-items-center">
-        <span class="fw-semibold">5. Tabel Hasil Pengujian</span>
-        <button type="button" id="clearTableBtn" class="btn btn-outline-secondary btn-sm">Bersihkan Tabel</button>
+        <span id="tableTitle" class="fw-semibold">5. Tabel Hasil Pengujian Rata-rata (K = 5)</span>
+        <button type="button" id="clearTableBtn" class="btn btn-outline-secondary btn-sm">Reset Grafik &amp; Tabel</button>
       </div>
       <div class="card-body p-0">
         <div class="table-responsive">
           <table class="table table-sm table-bordered mb-0 small">
-            <thead class="table-light">
+            <thead id="benchmarkTableHead" class="table-light">
               <tr>
                 <th>Jumlah Pemain (n)</th>
                 <th>Hasil Faktorial (n!)</th>
@@ -309,17 +333,40 @@
 
   <script src="fifa_players.js"></script>
   <script>
+    const STORAGE_KEY = "factorialExperimentResults";
     const players = typeof FIFA_PLAYERS !== "undefined" && Array.isArray(FIFA_PLAYERS) ? FIFA_PLAYERS : [];
     let filtered = [...players];
     const selectedPlayerIndexes = new Set();
     const playerIndexByReference = new Map(players.map((player, index) => [player, index]));
     const playersPerPage = 200;
     let currentPlayersPage = 1;
-    let results = [];
+    let experimentResults = {};
+    try {
+      experimentResults = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (_) {
+      experimentResults = {};
+    }
     let chart = null;
+    let activeMode = "both"; // "both" | "iter" | "rec"
     Chart.defaults.color = "#000";
 
     const $ = (id) => document.getElementById(id);
+
+    function average(arr) {
+      if (!arr || arr.length === 0) return 0;
+      return arr.reduce((sum, val) => sum + val, 0) / arr.length;
+    }
+
+    function updateTableTitle() {
+      const k = Math.max(1, parseInt($("kInput").value, 10) || 1);
+      $("tableTitle").textContent = `5. Tabel Hasil Pengujian Rata-rata (K = ${k})`;
+    }
+
+    function updateModeButtons(mode) {
+      $("runBothBtn").className = mode === "both" ? "btn btn-primary w-100" : "btn btn-outline-primary w-100";
+      $("runIterBtn").className = mode === "iter" ? "btn btn-primary w-100" : "btn btn-outline-primary w-100";
+      $("runRecBtn").className = mode === "rec" ? "btn btn-danger w-100" : "btn btn-outline-danger w-100";
+    }
 
     function faktorialIteratif(n) {
       let hasil = 1n;
@@ -527,24 +574,49 @@
       }).join("") + `</div>`;
     }
 
-    function renderSummary(n, last) {
+    function renderSummary(n, last, mode = activeMode) {
       $("factLabel").textContent = `${n}!`;
+      const errorBox = $("errorBox");
 
-      if (!last || last.factValue === null) {
+      if (!last) {
         $("digitInfo").textContent = "-";
         $("factResult").textContent = "-";
         $("iterTime").textContent = "- ms";
         $("recTime").textContent = "- ms";
-        $("errorBox").classList.add("d-none");
+        errorBox.classList.add("d-none");
         return;
       }
 
-      const digits = last.factValue.toString();
-      $("digitInfo").textContent = `${digits.length.toLocaleString("id-ID")} digit`;
-      $("factResult").textContent = digits.length <= 200 ? digits : last.factPreview;
-      $("iterTime").textContent = `${last.iterMs.toFixed(4)} ms`;
+      if (last.factValue !== null) {
+        const digits = last.factValue.toString();
+        $("digitInfo").textContent = `${digits.length.toLocaleString("id-ID")} digit`;
+        $("factResult").textContent = digits.length <= 200 ? digits : last.factPreview;
+      } else {
+        $("digitInfo").textContent = "-";
+        $("factResult").textContent = "-";
+      }
 
-      const errorBox = $("errorBox");
+      if (mode === "iter") {
+        $("iterTime").textContent = last.iterMs !== null ? `${last.iterMs.toFixed(4)} ms` : "- ms";
+        $("recTime").textContent = "- (Tidak diuji)";
+        errorBox.classList.add("d-none");
+        return;
+      }
+
+      if (mode === "rec") {
+        $("iterTime").textContent = "- (Tidak diuji)";
+        if (last.recMs !== null) {
+          $("recTime").textContent = `${last.recMs.toFixed(4)} ms`;
+          errorBox.classList.add("d-none");
+        } else {
+          $("recTime").textContent = "Error";
+          errorBox.classList.remove("d-none");
+          errorBox.innerHTML = `<strong>Stack Overflow pada Rekursif (n = ${n}):</strong> ${escapeHtml(last.recError)}.`;
+        }
+        return;
+      }
+
+      $("iterTime").textContent = last.iterMs !== null ? `${last.iterMs.toFixed(4)} ms` : "- ms";
       if (last.recMs !== null) {
         $("recTime").textContent = `${last.recMs.toFixed(4)} ms`;
         errorBox.classList.add("d-none");
@@ -556,56 +628,118 @@
       errorBox.innerHTML = `<strong>Stack Overflow pada Rekursif (n = ${n}):</strong> ${escapeHtml(last.recError)}. Algoritma iteratif tetap berhasil dijalankan.`;
     }
 
-    function renderBenchTable(rows) {
+    function renderBenchTable(mode = activeMode) {
+      const thead = $("benchmarkTableHead");
       const tbody = $("benchmarkTableBody");
-      if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="text-center text-secondary py-3">Belum ada data pengujian.</td></tr>`;
+
+      const showIter = mode === "both" || mode === "iter";
+      const showRec = mode === "both" || mode === "rec";
+      const colSpan = 2 + (showIter ? 1 : 0) + (showRec ? 1 : 0);
+
+      thead.innerHTML = `
+        <tr>
+          <th>Jumlah Pemain (n)</th>
+          <th>Hasil Faktorial (n!)</th>
+          ${showIter ? "<th>Waktu Iteratif (ms)</th>" : ""}
+          ${showRec ? "<th>Waktu Rekursif (ms)</th>" : ""}
+        </tr>
+      `;
+
+      const keys = Object.keys(experimentResults).sort((a, b) => Number(a) - Number(b));
+      if (keys.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="text-center text-secondary py-3">Belum ada data pengujian.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = rows.map((r) => `
-        <tr>
-          <td>${r.n}</td>
-          <td style="max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(r.factPreview)}</td>
-          <td class="text-primary">${r.iterMs !== null ? `${r.iterMs.toFixed(4)} ms` : "-"}</td>
-          <td class="text-danger">${r.recMs !== null ? `${r.recMs.toFixed(4)} ms` : "Stack Overflow"}</td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = keys.map((key) => {
+        const data = experimentResults[key];
+        const iterCell = data.iterative && data.iterative.length > 0
+          ? `${average(data.iterative).toFixed(4)} ms`
+          : "-";
+        const recCell = data.recError
+          ? "Stack Overflow"
+          : (data.recursive && data.recursive.length > 0 ? `${average(data.recursive).toFixed(4)} ms` : "-");
+
+        return `
+          <tr>
+            <td>${key}</td>
+            <td style="max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(data.factPreview || "-")}</td>
+            ${showIter ? `<td class="text-primary">${iterCell}</td>` : ""}
+            ${showRec ? `<td class="text-danger">${recCell}</td>` : ""}
+          </tr>
+        `;
+      }).join("");
     }
 
-    function renderChart(rows) {
+    function renderChart(mode = activeMode) {
+      const titleEl = $("chartTitle");
+      if (mode === "iter") {
+        titleEl.textContent = "4. Grafik Running Time (Iteratif Saja)";
+      } else if (mode === "rec") {
+        titleEl.textContent = "4. Grafik Running Time (Rekursif Saja)";
+      } else {
+        titleEl.textContent = "4. Grafik Perbandingan Running Time (Iteratif vs Rekursif)";
+      }
+
+      const iterativeData = [];
+      const recursiveData = [];
+
+      Object.keys(experimentResults)
+        .sort((a, b) => Number(a) - Number(b))
+        .forEach((inputSize) => {
+          const data = experimentResults[inputSize];
+          if (data.iterative && data.iterative.length > 0) {
+            iterativeData.push({ x: Number(inputSize), y: average(data.iterative) });
+          }
+          if (data.recursive && data.recursive.length > 0) {
+            recursiveData.push({ x: Number(inputSize), y: average(data.recursive) });
+          }
+        });
+
+      const chartIterData = iterativeData.length === 1 && iterativeData[0].x > 0
+        ? [{ x: 0, y: 0 }, ...iterativeData]
+        : iterativeData;
+      const chartRecData = recursiveData.length === 1 && recursiveData[0].x > 0
+        ? [{ x: 0, y: 0 }, ...recursiveData]
+        : recursiveData;
+
+      const datasets = [];
+      if (mode === "both" || mode === "iter") {
+        datasets.push({
+          label: "Iteratif (Rata-rata)",
+          data: chartIterData,
+          borderColor: "#0d6efd",
+          backgroundColor: "rgba(13, 110, 253, 0.1)",
+          borderWidth: 2,
+          pointRadius: 4,
+          tension: 0.2
+        });
+      }
+      if (mode === "both" || mode === "rec") {
+        datasets.push({
+          label: "Rekursif (Rata-rata)",
+          data: chartRecData,
+          borderColor: "#dc3545",
+          backgroundColor: "rgba(220, 53, 69, 0.1)",
+          borderWidth: 2,
+          pointRadius: 4,
+          tension: 0.2
+        });
+      }
+
       const ctx = $("timeChart").getContext("2d");
       if (chart) chart.destroy();
 
       chart = new Chart(ctx, {
         type: "line",
-        data: {
-          labels: rows.map((r) => `n=${r.n}`),
-          datasets: [
-            {
-              label: "Iteratif (ms)",
-              data: rows.map((r) => r.iterMs),
-              borderColor: "#0d6efd",
-              backgroundColor: "rgba(13, 110, 253, 0.1)",
-              borderWidth: 2,
-              tension: 0.2
-            },
-            {
-              label: "Rekursif (ms)",
-              data: rows.map((r) => r.recMs),
-              borderColor: "#dc3545",
-              backgroundColor: "rgba(220, 53, 69, 0.1)",
-              borderWidth: 2,
-              tension: 0.2
-            }
-          ]
-        },
+        data: { datasets },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          parsing: false,
           scales: {
-            y: { beginAtZero: true, title: { display: true, text: "Waktu Eksekusi (ms)" } },
-            x: { title: { display: true, text: "Jumlah Pemain (n)" } }
+            x: { type: "linear", title: { display: true, text: "Jumlah Pemain (n)" } },
+            y: { beginAtZero: true, title: { display: true, text: "Rata-rata Waktu Eksekusi (ms)" } }
           }
         }
       });
@@ -624,54 +758,94 @@
       renderPlayersTable(filtered, n);
     }
 
-    function run(rawN) {
-      const selected = selectedPlayerIndexes.size > 0
-        ? players.filter((_, index) => selectedPlayerIndexes.has(index))
-        : null;
-      const n = selected
-        ? selected.length
+    function run(rawN, mode = activeMode) {
+      activeMode = mode;
+      updateModeButtons(mode);
+
+      const n = selectedPlayerIndexes.size > 0
+        ? selectedPlayerIndexes.size
         : clampN(rawN, filtered.length);
+      const K = Math.max(1, parseInt($("kInput").value, 10) || 1);
       $("nInput").value = n;
+      $("kInput").value = K;
 
-      results = buildSteps(n).map((pt) => {
-        const iter = measure(faktorialIteratif, pt);
-        const rec = measure(faktorialRekursif, pt);
-        return {
-          n: pt,
-          factValue: iter.ok ? iter.value : null,
-          factPreview: iter.ok ? previewBigInt(iter.value) : "-",
-          iterMs: iter.ok ? iter.avgMs : null,
-          recMs: rec.ok ? rec.avgMs : null,
-          recError: rec.ok ? null : rec.error
-        };
-      });
+      if (!experimentResults[n]) {
+        experimentResults[n] = { factPreview: "-", iterative: [], recursive: [], recError: null };
+      }
 
-      const activePlayers = selected || filtered.slice(0, n);
-      renderSummary(n, results[results.length - 1]);
+      const entry = experimentResults[n];
+      let factValue = null;
+      let recFailed = false;
+
+      for (let k = 0; k < K; k++) {
+        if (mode === "both" || mode === "iter") {
+          const iter = measure(faktorialIteratif, n);
+          if (iter.ok) {
+            entry.iterative.push(iter.avgMs);
+            factValue = iter.value;
+            entry.factPreview = previewBigInt(iter.value);
+          }
+        }
+
+        if ((mode === "both" || mode === "rec") && !recFailed) {
+          const rec = measure(faktorialRekursif, n);
+          if (rec.ok) {
+            entry.recursive.push(rec.avgMs);
+            entry.recError = null;
+            if (factValue === null) {
+              factValue = rec.value;
+              entry.factPreview = previewBigInt(rec.value);
+            }
+          } else {
+            recFailed = true;
+            entry.recError = rec.error;
+          }
+        }
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(experimentResults));
+      } catch (_) { }
+
+      const last = {
+        factValue,
+        factPreview: entry.factPreview,
+        iterMs: entry.iterative.length > 0 ? average(entry.iterative) : null,
+        recMs: entry.recError ? null : (entry.recursive.length > 0 ? average(entry.recursive) : null),
+        recError: entry.recError
+      };
+
+      const selected = selectedPlayerIndexes.size > 0
+        ? Array.from(selectedPlayerIndexes).map((idx) => players[idx]).filter(Boolean)
+        : filtered.slice(0, n);
+
+      renderSummary(n, last, mode);
       renderPlayersTable(filtered, n);
-      renderSelectedPlayers(activePlayers);
-      renderPermutations(activePlayers, n);
-      renderBenchTable(results);
-      renderChart(results);
+      renderSelectedPlayers(selected);
+      renderPermutations(selected, n);
+      updateTableTitle();
+      renderBenchTable(mode);
+      renderChart(mode);
     }
 
     $("clubFilter").addEventListener("change", () => {
       currentPlayersPage = 1;
       applyFilters();
-      run($("nInput").value);
+      run($("nInput").value, activeMode);
     });
     $("countryFilter").addEventListener("change", () => {
       currentPlayersPage = 1;
       applyFilters();
-      run($("nInput").value);
+      run($("nInput").value, activeMode);
     });
+    $("kInput").addEventListener("input", updateTableTitle);
 
     $("resetFilterBtn").addEventListener("click", () => {
       currentPlayersPage = 1;
       $("clubFilter").value = "ALL";
       $("countryFilter").value = "ALL";
       applyFilters();
-      run($("nInput").value);
+      run($("nInput").value, activeMode);
     });
 
     $("previousPlayersPageBtn").addEventListener("click", () => {
@@ -700,21 +874,6 @@
       renderCurrentPlayersPage();
     });
 
-    $("nPreset").addEventListener("change", () => {
-      selectedPlayerIndexes.clear();
-      applyFilters();
-      const val = $("nPreset").value;
-      run(val === "MAX" ? filtered.length : val);
-    });
-
-    $("runBtn").addEventListener("click", () => run($("nInput").value));
-
-    $("nInput").addEventListener("change", () => {
-      selectedPlayerIndexes.clear();
-      applyFilters();
-      run($("nInput").value);
-    });
-
     $("playersTableBody").addEventListener("change", (event) => {
       const checkbox = event.target.closest(".player-select");
       if (!checkbox) return;
@@ -728,25 +887,42 @@
 
       $("nInput").value = selectedPlayerIndexes.size;
       applyFilters();
-      run($("nInput").value);
+      run($("nInput").value, activeMode);
     });
 
     $("clearSelectionBtn").addEventListener("click", () => {
       selectedPlayerIndexes.clear();
       applyFilters();
-      run($("nInput").value);
+      run($("nInput").value, activeMode);
     });
 
+    $("nPreset").addEventListener("change", () => {
+      selectedPlayerIndexes.clear();
+      applyFilters();
+      const val = $("nPreset").value;
+      run(val === "MAX" ? filtered.length : val, activeMode);
+    });
+
+    $("runBothBtn").addEventListener("click", () => run($("nInput").value, "both"));
+    $("runIterBtn").addEventListener("click", () => run($("nInput").value, "iter"));
+    $("runRecBtn").addEventListener("click", () => run($("nInput").value, "rec"));
+
     $("clearTableBtn").addEventListener("click", () => {
-      results = [];
-      renderBenchTable(results);
-      renderChart(results);
+      experimentResults = {};
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) { }
+      renderBenchTable(activeMode);
+      renderChart(activeMode);
     });
 
     renderFilters(players);
     applyFilters();
-    renderBenchTable(results);
-    renderChart(results);
+    updateModeButtons(activeMode);
+    updateTableTitle();
+    renderBenchTable(activeMode);
+    renderChart(activeMode);
   </script>
 </body>
+
 </html>
