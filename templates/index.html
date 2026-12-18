@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisis Algoritma Faktorial pada Urutan Penendang Adu Penalti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="wadah">
+  <header>
+    <h1>Analisis Algoritma Faktorial pada Urutan Penendang Adu Penalti</h1>
+    <p>Program ini menghitung banyak kemungkinan urutan penendang (n!) dan membandingkan waktu algoritma iteratif dengan rekursif menggunakan data pemain FIFA 18.</p>
+  </header>
+
+  <section class="kartu">
+    <h2>1. Data Pemain dan Pengaturan Simulasi</h2>
+
+    <div class="baris">
+      <label class="grup">Filter Klub
+        <select id="filterKlub">
+          <option value="">Semua Pemain ({{ .JumlahKlub }} Klub)</option>
+          {{ range .OpsiKlub }}<option value="{{ . }}">{{ . }}</option>
+          {{ end }}
+        </select>
+      </label>
+      <label class="grup">Filter Negara
+        <select id="filterNegara">
+          <option value="">Semua Pemain ({{ .JumlahNegara }} Negara)</option>
+          {{ range .OpsiNegara }}<option value="{{ . }}">{{ . }}</option>
+          {{ end }}
+        </select>
+      </label>
+      <button id="reset" class="tombol">Reset Filter (Semua Pemain)</button>
+    </div>
+
+    <div class="baris">
+      <label class="grup">Jumlah Pemain (n) <span id="maks"></span>
+        <input type="number" id="n" min="1" value="4">
+      </label>
+      <label class="grup">Contoh Jumlah Pemain
+        <select id="contoh">
+          <option value="2">2 pemain (Simulasi)</option>
+          <option value="3">3 pemain (Simulasi)</option>
+          <option value="4" selected>4 pemain (Simulasi)</option>
+          <option value="5">5 pemain (Simulasi)</option>
+          <option value="6">6 pemain (Simulasi)</option>
+          <option value="7">7 pemain (Simulasi)</option>
+          <option value="8">8 pemain (Simulasi)</option>
+          <option value="9">9 pemain (Simulasi)</option>
+          <option value="10">10 pemain (Simulasi)</option>
+        </select>
+      </label>
+      <button id="hitung" class="tombol tombol-utama">Hitung &amp; Uji (1..n)</button>
+    </div>
+
+    <div class="baris">
+      <button id="kosongkan" class="tombol">Kosongkan Pilihan</button>
+      <span id="jumlahTerpilih" class="info"></span>
+    </div>
+
+    <div class="tabel-wrap">
+      <table>
+        <thead>
+          <tr><th>Pilih</th><th>No</th><th>Nama Pemain</th><th>Klub</th><th>Negara</th><th>Posisi</th><th>Overall</th><th>Penalti</th></tr>
+        </thead>
+        <tbody id="daftarPemain"></tbody>
+      </table>
+    </div>
+    <p id="infoHalaman" class="info"></p>
+
+    <div class="baris">
+      <button id="sebelumnya" class="tombol">Sebelumnya</button>
+      <span>Halaman <input type="number" id="halaman" min="1" value="1"> dari <span id="jumlahHalaman">1</span></span>
+      <button id="berikutnya" class="tombol">Berikutnya</button>
+    </div>
+
+    <p id="modeInfo" class="info"></p>
+    <p id="galat" class="galat"></p>
+  </section>
+
+  <section id="hasil"></section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
