@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-hasil dan waktu menghitung n!
+//hasil dan waktu menghitung n!
 type HasilFakt struct {
 	N      int     `json:"n"`
 	Hasil  string  `json:"hasil"`
