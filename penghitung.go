@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// HasilFakt: hasil dan waktu menghitung n! (mikrodetik).
+hasil dan waktu menghitung n!
 type HasilFakt struct {
 	N      int     `json:"n"`
 	Hasil  string  `json:"hasil"`
@@ -14,10 +14,10 @@ type HasilFakt struct {
 	RekUs  float64 `json:"rekUs"`
 }
 
-// sink menyimpan hasil agar pemanggilan tidak dioptimasi hilang.
+// menyimpan hasil agar pemanggilan tidak dioptimasi hilang
 var sink *big.Int
 
-// ujiFaktorial mengukur waktu menghitung n! dengan cara iteratif dan rekursif.
+// mengukur waktu menghitung n! dengan cara iteratif dan rekursif
 func ujiFaktorial(n int) HasilFakt {
 	reps := 20000 / (n + 1)
 	if reps < 2 {
@@ -35,7 +35,7 @@ func ujiFaktorial(n int) HasilFakt {
 	}
 }
 
-// ukurFaktorial mengembalikan rata-rata waktu (µs) per perhitungan n!.
+// mengembalikan rata-rata waktu (µs) per perhitungan n!.
 func ukurFaktorial(n int, f func(int) *big.Int, reps int) float64 {
 	mulai := time.Now()
 	for k := 0; k < reps; k++ {
@@ -45,8 +45,7 @@ func ukurFaktorial(n int, f func(int) *big.Int, reps int) float64 {
 	return float64(selesai.Nanoseconds()) / float64(reps) / 1e3
 }
 
-// inputan memilih ukuran masukan yang diuji: semua 1..n untuk n kecil,
-// dan sampel berjarak tetap (1, 10, 20, ...) untuk n besar.
+// inputan memilih ukuran masukan yang diuji:
 func inputan(n int) []int {
 	var titik []int
 	if n <= 100 {

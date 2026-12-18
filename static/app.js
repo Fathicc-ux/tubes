@@ -20,8 +20,8 @@ const tombolHitung = el('hitung');
 let halaman = 1;
 let totalHalaman = 1;
 let totalPemain = 0;
-let itemHalaman = new Map();   // pemain yang tampil di halaman aktif
-const terpilih = new Map();    // pemain yang dipilih manual (lintas halaman)
+let itemHalaman = new Map();
+const terpilih = new Map();
 let chartFakt = null;
 
 const angka = (x) => Number(x).toLocaleString('id-ID');

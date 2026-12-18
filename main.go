@@ -12,9 +12,9 @@ import (
 )
 
 const (
-	ukuranHalaman = 200 // jumlah baris per halaman daftar pemain
-	maksEnumerasi = 10  // batas n untuk mendaftar semua urutan
-	batasTampil   = 500 // jumlah baris urutan yang dikirim ke browser
+	ukuranHalaman = 200
+	maksEnumerasi = 10
+	batasTampil   = 500
 )
 
 var (
@@ -25,7 +25,6 @@ var (
 	templateHal *template.Template
 )
 
-// itemPemain adalah bentuk pemain yang dikirim ke browser (JSON).
 type itemPemain struct {
 	ID      int    `json:"id"`
 	No      int    `json:"no"`
@@ -209,7 +208,7 @@ func apiHitung(w http.ResponseWriter, r *http.Request) {
 	kirimJSON(w, hitungHasil(kickers))
 }
 
-// susunPenendang: pemain pilihan manual dulu, sisanya diambil dari urutan teratas filter.
+// susunPenendang
 func susunPenendang(req permintaanHitung, daftar []Pemain) ([]itemPemain, error) {
 	dipilih := make(map[int]bool)
 	var hasil []itemPemain
@@ -239,7 +238,7 @@ func susunPenendang(req permintaanHitung, daftar []Pemain) ([]itemPemain, error)
 	return hasil, nil
 }
 
-// hitungHasil menghitung n!, mendaftar urutan (jika n kecil), dan menguji running time.
+// hitungHasil menghitung n!
 func hitungHasil(kickers []itemPemain) responHitung {
 	n := len(kickers)
 	total := FaktorialIteratif(n)

@@ -2,7 +2,7 @@ package main
 
 import "math/big"
 
-// FaktorialIteratif menghitung n! dengan perulangan. Waktu O(n), ruang O(1).
+//menghitung n! 
 func FaktorialIteratif(n int) *big.Int {
 	hasil := big.NewInt(1)
 	for i := 2; i <= n; i++ {
@@ -11,7 +11,7 @@ func FaktorialIteratif(n int) *big.Int {
 	return hasil
 }
 
-// FaktorialRekursif menghitung n! dengan memanggil dirinya sendiri. Waktu O(n), ruang O(n) untuk call stack.
+// menghitung n!
 func FaktorialRekursif(n int) *big.Int {
 	if n <= 1 {
 		return big.NewInt(1)
@@ -19,9 +19,7 @@ func FaktorialRekursif(n int) *big.Int {
 	return new(big.Int).Mul(big.NewInt(int64(n)), FaktorialRekursif(n-1))
 }
 
-// PermutasiIteratif membangkitkan semua urutan n penendang (indeks 0..n-1)
-// dengan algoritma next-permutation. Waktu O(n · n!), ruang O(n).
-// panggil dipanggil untuk tiap urutan; kembalikan false untuk berhenti.
+//membangkitkan semua urutan n penendang
 func PermutasiIteratif(n int, panggil func([]int) bool) {
 	p := make([]int, n)
 	for i := range p {
@@ -53,7 +51,6 @@ func PermutasiIteratif(n int, panggil func([]int) bool) {
 }
 
 // PermutasiRekursif membangkitkan semua urutan dengan backtracking (tukar lalu kembalikan).
-// Jumlah pemanggilan sekitar e·n!, total waktu O(n · n!), ruang O(n) untuk stack.
 func PermutasiRekursif(n int, panggil func([]int) bool) {
 	p := make([]int, n)
 	for i := range p {

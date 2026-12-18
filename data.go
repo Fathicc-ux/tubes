@@ -9,7 +9,6 @@ import (
 	"unicode/utf8"
 )
 
-// Pemain adalah satu baris data dari dataset FIFA 18.
 type Pemain struct {
 	ID      int
 	Nama    string
@@ -20,7 +19,7 @@ type Pemain struct {
 	Penalti int
 }
 
-// loadPemain membaca file CSV hasil ekspor dari FIFA18_official_data.xlsx.
+// load pemain 
 func loadPemain(path string) ([]Pemain, error) {
 	f, err := os.Open(path)
 	if err != nil {
@@ -77,7 +76,7 @@ func loadPemain(path string) ([]Pemain, error) {
 	return hasil, nil
 }
 
-// cp1252Balik memetakan karakter khusus cp1252 (0x80-0x9F) kembali ke byte aslinya.
+//  memetakan karakter khusus
 var cp1252Balik = map[rune]byte{
 	0x20AC: 0x80, 0x201A: 0x82, 0x0192: 0x83, 0x201E: 0x84, 0x2026: 0x85,
 	0x2020: 0x86, 0x2021: 0x87, 0x02C6: 0x88, 0x2030: 0x89, 0x0160: 0x8A,
@@ -87,8 +86,7 @@ var cp1252Balik = map[rune]byte{
 	0x017E: 0x9E, 0x0178: 0x9F,
 }
 
-// perbaikiTeks memperbaiki teks UTF-8 yang terbaca ulang sebagai Latin-1/cp1252.
-// Contoh: "SuÃ¡rez" -> "Suárez", "RakitiÄ‡" -> "Rakitić".
+// perbaikiTeks memperbaiki teks UTF-8
 func perbaikiTeks(s string) string {
 	buf := make([]byte, 0, len(s))
 	for _, r := range s {
